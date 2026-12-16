@@ -1,214 +1,412 @@
-/* ===== Estilos básicos de la maqueta ===== */
-
-body {
-    font-family: Arial, sans-serif;
-    background-color: #eeeaff;
-    margin: 0;
-    padding: 20px;
+/* ===== Variables ===== */
+:root {
+    --papel: #eef2ee;
+    --tinta: #1c2b26;
+    --verde: #0e5a48;
+    --verde-oscuro: #0a4235;
+    --verde-claro: #e3efe9;
+    --naranja: #ff6a2b;
+    --amarillo-aviso: #fff4d1;
+    --rojo-fondo: #fde4df;
+    --rojo-texto: #84261a;
+    --gris: #6b7a74;
+    --borde: #cfd9d3;
+    --fuente-titulo: "Bricolage Grotesque", Georgia, sans-serif;
+    --fuente-texto: "Figtree", "Segoe UI", Arial, sans-serif;
 }
 
-/* La "ventana" del asistente */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-texto);
+    color: var(--tinta);
+    background-color: var(--papel);
+    margin: 0;
+    padding: 16px;
+    line-height: 1.45;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a {
+    color: var(--verde);
+}
+
+:focus-visible {
+    outline: 3px solid var(--naranja);
+    outline-offset: 2px;
+}
+
+/* ===== Ventana del asistente ===== */
 .asistente {
-    width: 380px;
+    width: 420px;
     max-width: 100%;
+    height: min(720px, calc(100vh - 80px));
+    min-height: 480px;
     margin: 0 auto;
-    background-color: white;
-    border-radius: 12px;
+    background: #fff;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(28, 43, 38, 0.18);
 }
 
 .asistente header {
-    background-color: #5b2cf0;
-    color: white;
-    padding: 14px;
-    font-size: 18px;
-    font-weight: bold;
+    background: var(--verde);
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
+.asistente header .logo {
+    font-size: 26px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.asistente header h1 {
+    font-family: var(--fuente-titulo);
+    font-size: 17px;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.asistente header p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    opacity: 0.8;
+}
+
+/* ===== Historial: ocupa el espacio y hace scroll; los mensajes quedan arriba ===== */
 .chat {
-    padding: 14px;
-    min-height: 300px;
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-behavior: smooth;
+    background: #f8faf8;
 }
 
-/* Burbujas de mensajes */
+.mensaje {
+    max-width: 86%;
+    padding: 10px 13px;
+    border-radius: 16px;
+    font-size: 15px;
+    animation: entrar 0.18s ease-out;
+}
+
 .mensaje-usuario {
-    background-color: #5b2cf0;
-    color: white;
-    padding: 10px;
-    border-radius: 10px;
-    margin: 8px 0 8px 60px;
+    align-self: flex-end;
+    background: var(--verde);
+    color: #fff;
+    border-bottom-right-radius: 4px;
 }
 
 .mensaje-asistente {
-    background-color: #f0eefb;
-    padding: 10px;
-    border-radius: 10px;
-    margin: 8px 60px 8px 0;
+    align-self: flex-start;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-bottom-left-radius: 4px;
 }
 
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Cargando */
 .pensando {
-    color: #777;
+    color: var(--gris);
     font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.puntos {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.puntos span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gris);
+    animation: salto 1s infinite ease-in-out;
+}
+
+.puntos span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.puntos span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes salto {
+
+    0%,
+    80%,
+    100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+
+    40% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
 }
 
 /* Fuente debajo de la respuesta */
 .fuente {
     display: block;
     margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--borde);
     font-size: 13px;
+    color: var(--gris);
 }
 
 .fuente a {
-    color: #4a22c9;
-    font-weight: bold;
+    font-weight: 700;
 }
 
-/* Estado de error */
-.error {
-    background-color: #fde2e4;
-    color: #8a1c2b;
-    padding: 10px;
-    border-radius: 10px;
-    margin: 8px 40px 8px 0;
+/* Error honesto */
+.mensaje-error {
+    align-self: flex-start;
+    background: var(--rojo-fondo);
+    color: var(--rojo-texto);
+    border: 1px solid #f2bfb6;
+    border-bottom-left-radius: 4px;
 }
 
-/* Botones y enlaces con forma de botón */
-.boton {
-    display: inline-block;
-    padding: 10px 14px;
-    border-radius: 8px;
-    text-decoration: none;
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Tarjeta de persona */
+.tarjeta-persona {
+    background: var(--verde-claro);
+    border: 1px solid #a9cdbf;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 8px;
     font-size: 14px;
-    font-weight: bold;
-    margin: 4px 4px 4px 0;
+}
+
+.tarjeta-persona p {
+    margin: 2px 0;
+}
+
+/* ===== Botones ===== */
+.boton {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 10px;
     border: none;
     cursor: pointer;
+    transition: transform 0.1s, background-color 0.15s;
 }
 
-.boton-sugerencia {
-    background-color: white;
-    color: #5b2cf0;
-    border: 1px solid #5b2cf0;
-    display: block;
-    margin-bottom: 8px;
+.boton:active {
+    transform: scale(0.97);
 }
 
 .boton-reintentar {
-    background-color: #ffd166;
-    color: #333;
+    background: #ffd166;
+    color: #3a2c00;
+}
+
+.boton-reintentar:hover {
+    background: #ffc43d;
 }
 
 .boton-persona {
-    background-color: #2ec4a0;
-    color: #06352b;
+    background: var(--naranja);
+    color: #fff;
 }
 
-/* Campo de pregunta */
+.boton-persona:hover {
+    background: #e85a1d;
+}
+
+/* ===== Aviso de límites: siempre a la vista ===== */
+.aviso {
+    background: var(--amarillo-aviso);
+    border-top: 2px solid #ffd166;
+    padding: 8px 16px;
+    font-size: 13.5px;
+    color: #5a4500;
+}
+
+/* ===== Compositor (abajo) ===== */
+.compositor {
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--borde);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sugerencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chip {
+    font: inherit;
+    font-size: 13px;
+    background: var(--verde-claro);
+    color: var(--verde-oscuro);
+    border: 1px solid #a9cdbf;
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.chip:hover {
+    background: #d3e7de;
+}
+
 form {
     display: flex;
-    gap: 6px;
-    margin-bottom: 14px;
+    gap: 8px;
 }
 
 input[type="text"] {
     flex: 1;
-    padding: 10px;
-    border: 1px solid #aaa;
-    border-radius: 8px;
-    font-size: 14px;
+    min-width: 0;
+    font: inherit;
+    font-size: 15px;
+    padding: 11px 12px;
+    border: 1px solid #aebcb5;
+    border-radius: 10px;
 }
 
 form button {
-    background-color: #5b2cf0;
-    color: white;
+    font: inherit;
+    font-weight: 700;
+    background: var(--verde);
+    color: #fff;
     border: none;
-    border-radius: 8px;
-    padding: 10px 14px;
+    border-radius: 10px;
+    padding: 0 18px;
     cursor: pointer;
 }
 
-/* Aviso de límites: a la vista, no en letra pequeña */
-.aviso {
-    background-color: #fff3cd;
-    border-top: 2px solid #ffd166;
-    padding: 10px 14px;
-    font-size: 14px;
-    color: #5a4500;
+form button:hover {
+    background: var(--verde-oscuro);
 }
 
-/* Salida a una persona */
-.tarjeta-persona {
-    background-color: #e6faf5;
-    border: 1px solid #2ec4a0;
-    border-radius: 10px;
-    padding: 12px;
-    margin-top: 10px;
+form button:disabled,
+input:disabled,
+.chip:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
-.volver {
-    display: block;
-    text-align: center;
-    margin-top: 14px;
-    font-size: 14px;
+.compositor .boton-persona {
+    width: 100%;
 }
 
-/* Barra de navegación de la maqueta (no es parte del asistente) */
+/* ===== Barra de navegación de la maqueta ===== */
 .nav-maqueta {
-    max-width: 380px;
-    margin: 0 auto 16px auto;
+    max-width: 420px;
+    margin: 0 auto 12px;
     font-size: 13px;
     text-align: center;
-    color: #444;
+    color: #44534d;
 }
 
-.nav-maqueta a {
-    color: #4a22c9;
-}
-
-/* Página del flujo */
+/* ===== Página del flujo ===== */
 .hoja {
-    max-width: 700px;
+    max-width: 720px;
     margin: 0 auto;
-    background-color: white;
-    padding: 20px;
-    border-radius: 12px;
+    background: #fff;
+    padding: 24px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(28, 43, 38, 0.12);
+}
+
+.hoja h1,
+.hoja h2 {
+    font-family: var(--fuente-titulo);
+    line-height: 1.2;
+}
+
+.hoja h2 {
+    margin-top: 28px;
+}
+
+.tabla-scroll {
+    overflow-x: auto;
 }
 
 .hoja table {
     border-collapse: collapse;
     width: 100%;
+    min-width: 520px;
 }
 
 .hoja th,
 .hoja td {
-    border: 1px solid #ccc;
-    padding: 8px;
+    border: 1px solid var(--borde);
+    padding: 10px;
     text-align: left;
     font-size: 14px;
+    vertical-align: top;
 }
 
 .hoja th {
-    background-color: #f0eefb;
+    background: var(--verde-claro);
 }
 
-/* ===== Navegación entre pantallas en un solo HTML ===== */
-/* Todas las pantallas se ocultan... */
-.pantalla {
-    display: none;
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+
+    .asistente {
+        height: calc(100vh - 60px);
+        border-radius: 14px;
+    }
 }
 
-/* ...y solo se muestra la que está en la dirección (#cargando, #error, etc.) */
-.pantalla:target {
-    display: block;
-}
-
-/* La pantalla "vacío" se ve al abrir la página.
-   Se esconde cuando otra pantalla está activa (por eso va al final del HTML) */
-#vacio {
-    display: block;
-}
-
-.pantalla:target~#vacio {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
