@@ -5,6 +5,7 @@ Este repositorio reúne los avances, documentos de análisis y evidencias del pr
 ## Proyecto en Lovable y evidencia principal
 
 * **Aplicación en Lovable**: [https://pedal-pal-question-compass.lovable.app/](https://pedal-pal-question-compass.lovable.app/)
+* **Maquetación desplegada**: [https://arleytk.github.io/Trayecto2-IA/Semana1/index.html](https://arleytk.github.io/Trayecto2-IA/Semana1/index.html)
 * **Documento de evidencia (`Seleccion e Integracion de Modelos.pdf`)**: Ubicado en la raíz del repositorio; reúne los tres modelos `:free` evaluados, las preguntas de prueba, la matriz de comparación con pesos y puntajes, la elección del modelo, el prompt utilizado, el registro de la prueba de conexión y el **enlace a Lovable**.
 
 ## Estructura del repositorio
