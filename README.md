@@ -51,3 +51,53 @@ Trayecto2-IA-main/
 2. **Clave de API (`OPENROUTER_API_KEY`)**: Se configura exclusivamente en el espacio seguro de secretos / variables de entorno del backend o de Lovable (nunca en el frontend, el código público, el repositorio ni el chat).
 
 3. **Pruebas y documentación**: Las respuestas, tiempos de observación, límites de uso o errores de tasa/disponibilidad se registran en el documento de evidencia (`Seleccion e Integracion de Modelos.pdf`) junto con el enlace del proyecto en Lovable.
+
+
+
+
+## Diseño Responsable, Estados y Evidencia de la Maqueta
+
+### 1. Conversación de ejemplo
+
+**Consulta con fuente verificada**
+* **Pregunta del usuario:** ¿Qué presión de llantas suele recomendarse en una bicicleta de montaña (MTB) con cámara?
+* **Respuesta del asistente:** La presión ideal para una MTB con cámara suele estar entre 30 y 50 PSI, pero depende de tu peso, el ancho de la llanta y el terreno. Presiones más bajas dan mejor agarre y comodidad, mientras que más altas reducen la rodadura y evitan pinchazos. Revisa siempre el rango recomendado impreso en el costado de la cubierta. Esta es orientación general; para un ajuste preciso consulta con un mecánico.
+* **Fuente:** Manual general de mantenimiento de bicicletas y recomendaciones del fabricante de la cubierta.
+* **Modelo que respondió:** `NVIDIA: Nemotron 3.5 Super VL (free)`
+
+**Ejemplo de error honesto (sin inventar datos)**
+* **Pregunta del usuario:** ¿Cuál es el torque exacto en Nm del tornillo del eje pasante de mi marco modelo X-Trail 2025?
+* **Respuesta del asistente:** No cuento con esa especificación técnica en mi base de datos. Te sugiero revisar el manual del cuadro X-Trail 2025 o consultar directamente con el equipo de la tienda para obtener el torque exacto. Así evitas aprietos incorrectos que puedan dañar el marco.
+
+---
+
+### 2. Los 4 estados de la interfaz
+
+* **Estado vacío (sin mensajes):**
+  > Hola, soy el asistente de la tienda. Pregúntame por garantías, productos o servicios.
+* **Estado cargando:**
+  > Pensando…
+* **Estado respuesta:**
+  > La garantía de una bicicleta dura 12 meses desde la fecha de compra. *Fuente: Política de garantías*
+* **Estado error:**
+  > ⚠️ Algo salió mal al generar la respuesta. Puedes reintentar o hablar con una persona.
+
+---
+
+### 3. Aviso de límites visible
+
+> **Aviso de límites:** Respuestas generadas con IA: pueden contener errores.
+
+---
+
+### 4. Salida para hablar con una persona
+
+* **Botón en la interfaz:** `🙋 Hablar con una persona`
+* **Respuesta al activarlo:**
+  > Claro, te paso con una persona del equipo. 🙋
+
+---
+
+### 5. Correcciones tras probar con otro equipo
+
+Tras probar la maqueta con otro equipo, notamos que el aviso de límites pasaba desapercibido y que no quedaba claro qué hacer si el asistente no sabía un dato. Agregamos un aviso visible sobre la caja de mensajes, hicimos más visible el botón para hablar con una persona y añadimos un ejemplo de error honesto para evitar respuestas inventadas.
