@@ -5,130 +5,85 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asistente de la tienda de bicicletas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Cada pantalla es una <section>. Los enlaces (href="#nombre") te llevan de una a otra. -->
-
-    <!-- ========== 2. CARGANDO (camino que responde) ========== -->
-    <section class="pantalla" id="cargando">
+    <!-- ========== MAQUETA: una sola pantalla de chat ========== -->
+    <main id="maqueta">
         <p class="nav-maqueta">Maqueta · <a href="#flujo">Ver flujo de interacción</a></p>
-        <div class="asistente">
-            <header>🚲 Asistente de la tienda de bicicletas</header>
-            <div class="chat">
-                <div class="mensaje-usuario">¿Cuánto dura la garantía de una bicicleta?</div>
-                <p class="pensando">⏳ Pensando…</p>
-                <!-- Simula que llegó la respuesta -->
-                <a class="boton boton-sugerencia" href="#respuesta">Ver respuesta →</a>
-                <a class="boton boton-persona" href="#persona">🙋 Hablar con una persona</a>
-            </div>
-            <div class="aviso">⚠️ Respuestas generadas con IA: pueden contener errores.</div>
-        </div>
-    </section>
 
-    <!-- ========== 2b. CARGANDO (camino que falla) ========== -->
-    <section class="pantalla" id="cargando-error">
-        <p class="nav-maqueta">Maqueta · <a href="#flujo">Ver flujo de interacción</a></p>
         <div class="asistente">
-            <header>🚲 Asistente de la tienda de bicicletas</header>
-            <div class="chat">
-                <div class="mensaje-usuario">¿Tienen la bici modelo Trek-X en color rojo?</div>
-                <p class="pensando">⏳ Pensando…</p>
-                <!-- Simula que algo falló -->
-                <a class="boton boton-sugerencia" href="#error">Ver respuesta →</a>
-                <a class="boton boton-persona" href="#persona">🙋 Hablar con una persona</a>
-            </div>
-            <div class="aviso">⚠️ Respuestas generadas con IA: pueden contener errores.</div>
-        </div>
-    </section>
-
-    <!-- ========== 3. RESPUESTA CON FUENTE ========== -->
-    <section class="pantalla" id="respuesta">
-        <p class="nav-maqueta">Maqueta · <a href="#flujo">Ver flujo de interacción</a></p>
-        <div class="asistente">
-            <header>🚲 Asistente de la tienda de bicicletas</header>
-            <div class="chat">
-                <div class="mensaje-usuario">¿Cuánto dura la garantía de una bicicleta?</div>
-                <div class="mensaje-asistente">
-                    La garantía dura 12 meses desde la fecha de compra.
-                    <span class="fuente">🔗 <a href="#respuesta">Fuente: Política de garantías</a></span>
+            <header>
+                <span class="logo" aria-hidden="true">🚲</span>
+                <div>
+                    <h1>Asistente de la tienda de bicicletas</h1>
+                    <p>Responde con base en los documentos de la tienda</p>
                 </div>
-                <a class="boton boton-sugerencia" href="#vacio">Hacer otra pregunta</a>
-                <a class="boton boton-persona" href="#persona">🙋 Hablar con una persona</a>
-            </div>
-            <div class="aviso">⚠️ Respuestas generadas con IA: pueden contener errores.</div>
-        </div>
-    </section>
+            </header>
 
-    <!-- ========== 4. ERROR HONESTO CON SALIDA ========== -->
-    <section class="pantalla" id="error">
-        <p class="nav-maqueta">Maqueta · <a href="#flujo">Ver flujo de interacción</a></p>
-        <div class="asistente">
-            <header>🚲 Asistente de la tienda de bicicletas</header>
-            <div class="chat">
-                <div class="mensaje-usuario">¿Tienen la bici modelo Trek-X en color rojo?</div>
-                <div class="error">
-                    ⚠️ No tengo esa información. No encontré el inventario de colores en mis documentos.
+            <!-- El historial: los mensajes se agregan aquí y nunca se borran -->
+            <div class="chat" id="chat" aria-live="polite">
+                <div class="mensaje mensaje-asistente">
+                    Hola, soy el asistente de la tienda. Pregúntame por garantías, productos o servicios.
                 </div>
-                <a class="boton boton-reintentar" href="#cargando-error">🔄 Reintentar</a>
-                <a class="boton boton-persona" href="#persona">🙋 Hablar con una persona</a>
             </div>
-            <div class="aviso">⚠️ Respuestas generadas con IA: pueden contener errores.</div>
-        </div>
-    </section>
 
-    <!-- ========== 5. SALIDA A UNA PERSONA ========== -->
-    <section class="pantalla" id="persona">
-        <p class="nav-maqueta">Maqueta · <a href="#flujo">Ver flujo de interacción</a></p>
-        <div class="asistente">
-            <header>🚲 Asistente de la tienda de bicicletas</header>
-            <div class="chat">
-                <div class="mensaje-asistente">Claro, te paso con una persona del equipo. 🙋</div>
-                <div class="tarjeta-persona">
-                    <p><strong>Atención de la tienda</strong></p>
-                    <p>Horario: lunes a sábado, 9:00 a.m. a 6:00 p.m.</p>
-                    <p>WhatsApp: 300 000 0000</p>
-                    <p>Correo: ayuda@tiendabicis.example</p>
-                </div>
-                <a class="volver" href="#vacio">← Volver al asistente</a>
-            </div>
             <div class="aviso">⚠️ Respuestas generadas con IA: pueden contener errores.</div>
+
+            <div class="compositor">
+                <div class="sugerencias" id="sugerencias">
+                    <button type="button" class="chip"
+                        data-pregunta="¿Cuánto dura la garantía de una bicicleta?">¿Cuánto dura la garantía de una
+                        bicicleta?</button>
+                    <button type="button" class="chip"
+                        data-pregunta="¿Tienen la bici modelo Trek-X en color rojo?">¿Tienen la bici modelo Trek-X en
+                        color rojo?</button>
+                </div>
+                <form id="formulario" autocomplete="off">
+                    <input type="text" id="pregunta" name="pregunta" aria-label="Tu pregunta"
+                        placeholder="Ej.: ¿Cuánto dura la garantía de una bicicleta?">
+                    <button type="submit" id="enviar">Enviar</button>
+                </form>
+                <button type="button" class="boton boton-persona" id="btn-persona">🙋 Hablar con una persona</button>
+            </div>
         </div>
-    </section>
+    </main>
 
     <!-- ========== FLUJO DE INTERACCIÓN + PRUEBA ========== -->
-    <section class="pantalla" id="flujo">
+    <section id="flujo" hidden>
         <div class="hoja">
             <h1>Flujo de interacción</h1>
-            <p><a href="#vacio">← Volver a la maqueta</a></p>
+            <p><a href="#maqueta" id="volver-maqueta">← Volver a la maqueta</a></p>
 
             <h2>Recorrido</h2>
             <ol>
-                <li><strong>Vacío</strong> (<a href="#vacio">ver</a>): campo con ejemplo y sugerencias para empezar.
-                </li>
-                <li><strong>Cargando</strong> (<a href="#cargando">ver</a>): señal de espera "Pensando…".</li>
-                <li><strong>Respuesta</strong> (<a href="#respuesta">ver</a>): respuesta corta con su fuente debajo.
-                </li>
-                <li><strong>Error</strong> (<a href="#error">ver</a>): mensaje honesto, reintentar y salida a una
-                    persona.</li>
-                <li><strong>Persona</strong> (<a href="#persona">ver</a>): datos para hablar con alguien del equipo.
-                </li>
+                <li><strong>Vacío:</strong> saludo inicial, campo con ejemplo y sugerencias para empezar.</li>
+                <li><strong>Cargando:</strong> señal de espera "Pensando…" dentro de la conversación.</li>
+                <li><strong>Respuesta:</strong> respuesta corta con su fuente debajo.</li>
+                <li><strong>Error:</strong> mensaje honesto, reintentar y salida a una persona.</li>
+                <li><strong>Persona:</strong> datos para hablar con alguien del equipo.</li>
             </ol>
 
             <h2>Camino feliz y camino de error</h2>
             <p>
                 Camino feliz: Vacío → Cargando → Respuesta con fuente.<br>
                 Camino de error: Vacío → Cargando → Error → Reintentar o Hablar con una persona.<br>
-                En todas las pantallas hay aviso de límites y botón para hablar con una persona.
+                Todo ocurre en una sola pantalla: el historial de la conversación se conserva arriba y cada pregunta
+                nueva se agrega debajo.
             </p>
 
             <h2>Aviso de límites y control humano</h2>
             <ul>
-                <li>El aviso "Respuestas generadas con IA: pueden contener errores" está a la vista en todas las
-                    pantallas, no en letra pequeña.</li>
-                <li>El botón "Hablar con una persona" aparece en todas las pantallas.</li>
+                <li>El aviso "Respuestas generadas con IA: pueden contener errores" está a la vista siempre, no en letra
+                    pequeña.</li>
+                <li>El botón "Hablar con una persona" está siempre disponible.</li>
                 <li>Temas delicados (garantías con reclamos, devoluciones de dinero, decisiones sobre una persona): el
                     asistente deriva siempre a una persona.</li>
             </ul>
@@ -137,55 +92,34 @@
             <p><strong>Tarea concreta:</strong> "Averigua cuánto dura la garantía de una bicicleta."</p>
             <p>Quien observa no explica ni ayuda. Solo anota.</p>
 
-            <table>
-                <tr>
-                    <th>Qué observé</th>
-                    <th>Dónde dudó o no encontró algo</th>
-                    <th>Qué corregimos</th>
-                </tr>
-                <tr>
-                    <td>La maqueta abrió correctamente en otro equipo; la navegación entre estados (vacío, cargando,
-                        respuesta, error y persona) funcionó de forma fluida y normal.</td>
-                    <td>Al entrar directamente a una vista interna, el enlace superior "Ver flujo de interacción" pasaba
-                        algo desapercibido al inicio.</td>
-                    <td>Verificamos que los enlaces de retorno y el aviso de límites se mantuvieran visibles en todas
-                        las pantallas y comprobamos la correcta carga de los estilos.</td>
-                </tr>
-                <tr>
-                    <td>El usuario ubicó rápido la pregunta sugerida sobre la garantía y entendió la fuente citada y el
-                        mensaje de error honesto.</td>
-                    <td>Ninguna duda grave; el recorrido fue claro de principio a fin.</td>
-                    <td>No se requirieron cambios mayores en la estructura; se dejó lista la versión final para entrega.
-                    </td>
-                </tr>
-            </table>
-        </div>
-    </section>
-
-    <!-- ========== 1. VACÍO / CONSULTA (pantalla inicial) ==========
-       Va al final del HTML a propósito: así el CSS puede esconderla
-       cuando otra pantalla está activa. -->
-    <section class="pantalla" id="vacio">
-        <p class="nav-maqueta">Maqueta · <a href="#flujo">Ver flujo de interacción</a></p>
-        <div class="asistente">
-            <header>🚲 Asistente de la tienda de bicicletas</header>
-            <div class="chat">
-                <form action="#cargando">
-                    <input type="text" name="pregunta" placeholder="Ej.: ¿Cuánto dura la garantía de una bicicleta?">
-                    <button type="submit">Enviar</button>
-                </form>
-
-                <p>Puedes probar con:</p>
-                <a class="boton boton-sugerencia" href="#cargando">¿Cuánto dura la garantía de una bicicleta?</a>
-                <a class="boton boton-sugerencia" href="#cargando-error">¿Tienen la bici modelo Trek-X en color
-                    rojo?</a>
-
-                <a class="boton boton-persona" href="#persona">🙋 Hablar con una persona</a>
+            <div class="tabla-scroll">
+                <table>
+                    <tr>
+                        <th>Qué observé</th>
+                        <th>Dónde dudó o no encontró algo</th>
+                        <th>Qué corregimos</th>
+                    </tr>
+                    <tr>
+                        <td>La maqueta abrió correctamente en otro equipo; la navegación entre estados (vacío, cargando,
+                            respuesta, error y persona) funcionó de forma fluida y normal.</td>
+                        <td>Al entrar directamente a una vista interna, el enlace superior "Ver flujo de interacción"
+                            pasaba algo desapercibido al inicio.</td>
+                        <td>Verificamos que los enlaces de retorno y el aviso de límites se mantuvieran visibles en
+                            todas las pantallas y comprobamos la correcta carga de los estilos.</td>
+                    </tr>
+                    <tr>
+                        <td>El usuario ubicó rápido la pregunta sugerida sobre la garantía y entendió la fuente citada y
+                            el mensaje de error honesto.</td>
+                        <td>Ninguna duda grave; el recorrido fue claro de principio a fin.</td>
+                        <td>No se requirieron cambios mayores en la estructura; se dejó lista la versión final para
+                            entrega.</td>
+                    </tr>
+                </table>
             </div>
-            <div class="aviso">⚠️ Respuestas generadas con IA: pueden contener errores.</div>
         </div>
     </section>
 
+    <script src="script.js"></script>
 </body>
 
 </html>
