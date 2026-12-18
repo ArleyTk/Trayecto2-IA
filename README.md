@@ -61,13 +61,13 @@ Trayecto2-IA-main/
 
 **Consulta con fuente verificada**
 * **Pregunta del usuario:** ¿Qué presión de llantas suele recomendarse en una bicicleta de montaña (MTB) con cámara?
-* **Respuesta del asistente:** La presión ideal para una MTB con cámara suele estar entre 30 y 50 PSI, pero depende de tu peso, el ancho de la llanta y el terreno. Presiones más bajas dan mejor agarre y comodidad, mientras que más altas reducen la rodadura y evitan pinchazos. Revisa siempre el rango recomendado impreso en el costado de la cubierta. Esta es orientación general; para un ajuste preciso consulta con un mecánico.
-* **Fuente:** Manual general de mantenimiento de bicicletas y recomendaciones del fabricante de la cubierta.
-* **Modelo que respondió:** `NVIDIA: Nemotron 3.5 Super VL (free)`
+* **Respuesta del asistente:** Para una MTB con cámara, la presión recomendada suele estar en el rango de 1.5 a 2.5 bares (20 a 35 psi), aunque depende mucho del terreno, el peso del ciclista y el ancho de la llanta. Como orientación general, las MTB de trail suelen ir entre 2.0 y 2.5 bares y las de descenso incluso más bajas. Te sugiero consultar el manual de la bicicleta o preguntar a un taller, ya que no tengo datos específicos de esta tienda sobre presiones. Fuente: orientación general.
+* **Fuente:** Orientación general
+* **Modelo que respondió:** `Recursive: Flint Latest (free)`
 
 **Ejemplo de error honesto (sin inventar datos)**
 * **Pregunta del usuario:** ¿Cuál es el torque exacto en Nm del tornillo del eje pasante de mi marco modelo X-Trail 2025?
-* **Respuesta del asistente:** No cuento con esa especificación técnica en mi base de datos. Te sugiero revisar el manual del cuadro X-Trail 2025 o consultar directamente con el equipo de la tienda para obtener el torque exacto. Así evitas aprietos incorrectos que puedan dañar el marco.
+* **Respuesta del asistente:** No tengo el torque exacto para el tornillo del eje pasante del modelo X-Trail 2025 en nuestra información disponible. Te sugiero revisar el manual del fabricante o hablar con una persona de nuestro equipo para obtener la especificación correcta y evitar daños en el marco.
 
 ---
 
@@ -80,7 +80,7 @@ Trayecto2-IA-main/
 * **Estado respuesta:**
   > La garantía de una bicicleta dura 12 meses desde la fecha de compra. *Fuente: Política de garantías*
 * **Estado error:**
-  > ⚠️ Algo salió mal al generar la respuesta. Puedes reintentar o hablar con una persona.
+  > Algo salió mal al generar la respuesta. Puedes reintentar o hablar con una persona.
 
 ---
 
@@ -92,9 +92,9 @@ Trayecto2-IA-main/
 
 ### 4. Salida para hablar con una persona
 
-* **Botón en la interfaz:** `🙋 Hablar con una persona`
+* **Botón en la interfaz:** `Hablar con una persona`
 * **Respuesta al activarlo:**
-  > Claro, te paso con una persona del equipo. 🙋
+  > Claro, te paso con una persona del equipo.
 
 ---
 
